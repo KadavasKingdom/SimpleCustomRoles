@@ -1,3 +1,4 @@
+using InventorySystem.Items;
 using InventorySystem.Items.Usables.Scp330;
 using LabApi.Loader;
 using MapGeneration;

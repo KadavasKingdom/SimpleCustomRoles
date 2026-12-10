@@ -16,14 +16,15 @@
 	
 	<!-- Nuget References -->
 	<ItemGroup>
-	  <PackageReference Include="KadavasKingdom.LabApiExtensions" Version="0.4.4.263191602" />
+	  <PackageReference Include="KadavasKingdom.LabApiExtensions" Version="0.5.0.263422130" />
 	  <PackageReference Include="Lib.Harmony" Version="2.4.3" />
 	</ItemGroup>
 
 	<!-- DLL References -->
 	<ItemGroup>
 		<Reference Include="Assembly-CSharp" Publicize="true" Private="false" />
-		<Reference Include="Assembly-CSharp-firstpass" Private="false" />
+		<Reference Include="DigitalDust" Private="false" />
+		<Reference Include="Northwood.SCPSL" Publicize="true" Private="false" />
 		<Reference Include="CommandSystem.Core" Private="false" />
 		<Reference Include="Mirror" Publicize="true" Private="false" />
 		<Reference Include="NorthwoodLib" Private="false" />

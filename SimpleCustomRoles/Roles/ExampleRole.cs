@@ -33,11 +33,5 @@ internal sealed class ExampleRole : CustomRoleBase, IDisplayRole
 	public string NameRA => "RAExample";
 
 	/// <inheritdoc/>
-	public string NameSpectator => string.Empty;
-
-	/// <inheritdoc/>
-	public string ColorHex => "#FFFFFF";
-
-	/// <inheritdoc/>
 	public PlayerInfoArea? InfoArea => null;
 }
