@@ -8,10 +8,10 @@ public interface ICustomInventoryRole
 	/// <summary>
 	/// Gets the items to add.
 	/// </summary>
-	public List<uint> CustomIds { get; }
+	public List<uint> CustomItemsIds { get; }
 
 	/// <summary>
 	/// Gets the items to add.
 	/// </summary>
-	public List<string> CustomNames { get; }
+	public List<string> CustomItemNames { get; }
 }

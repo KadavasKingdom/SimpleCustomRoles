@@ -21,16 +21,6 @@ public interface IDisplayRole
 	public string NameRA { get; }
 
 	/// <summary>
-	/// Gets the name to display for spectator.
-	/// </summary>
-	public string NameSpectator { get; }
-
-	/// <summary>
-	/// Gets the color hex value to display.
-	/// </summary>
-	public string ColorHex { get; }
-
-	/// <summary>
 	/// Gets the player info area.
 	/// </summary>
 	/// <remarks>

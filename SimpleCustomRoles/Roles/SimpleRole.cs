@@ -51,12 +51,6 @@ public class SimpleRole : CustomRoleBase,
 	public string NameRA { get; set; } = string.Empty;
 
 	/// <inheritdoc/>
-	public string NameSpectator { get; set; } = string.Empty;
-
-	/// <inheritdoc/>
-	public string ColorHex { get; set; } = string.Empty;
-
-	/// <inheritdoc/>
 	public MathValueFloat Ahp { get; set; } = new();
 
 	/// <inheritdoc/>
@@ -108,10 +102,10 @@ public class SimpleRole : CustomRoleBase,
 	public Dictionary<ItemType, ushort> Ammos { get; set; } = [];
 
 	/// <inheritdoc/>
-	public List<uint> CustomIds { get; set; } = [];
+	public List<uint> CustomItemsIds { get; set; } = [];
 
 	/// <inheritdoc/>
-	public List<string> CustomNames { get; set; } = [];
+	public List<string> CustomItemNames { get; set; } = [];
 
 	/// <inheritdoc/>
 	public uint SpawnCount { get; set; }

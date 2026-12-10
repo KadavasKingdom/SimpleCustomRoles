@@ -14,12 +14,12 @@ public static partial class InterfaceExtensions
 	/// <param name="player">The player.</param>
 	public static void Apply([NotNull] this ICustomInventoryRole role, [NotNull] Player player)
 	{
-		foreach (var item in role.CustomNames)
+		foreach (var item in role.CustomItemNames)
 		{
 			Server.RunCommand(string.Format(Main.Instance.Config.CustomItemCommand, item, player.PlayerId));
 		}
 
-		foreach (var item in role.CustomIds)
+		foreach (var item in role.CustomItemsIds)
 		{
 			Server.RunCommand(string.Format(Main.Instance.Config.CustomItemCommand, item, player.PlayerId));
 		}
