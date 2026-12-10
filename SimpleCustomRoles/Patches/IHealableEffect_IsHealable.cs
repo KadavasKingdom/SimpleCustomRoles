@@ -1,5 +1,6 @@
 using CustomPlayerEffects;
 using HarmonyLib;
+using InventorySystem.Items;
 using SimpleCustomRoles.Interfaces;
 using System.Reflection;
 

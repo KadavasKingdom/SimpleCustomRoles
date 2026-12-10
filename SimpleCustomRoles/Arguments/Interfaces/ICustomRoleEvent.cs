@@ -4,7 +4,7 @@ namespace SimpleCustomRoles.Arguments.Interfaces;
 
 /// <summary>
 /// Represents an event that involves a custom role.
-/// </summary
+/// </summary>
 public interface ICustomRoleEvent
 {
 	/// <summary>
