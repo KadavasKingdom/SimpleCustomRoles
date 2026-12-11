@@ -28,7 +28,7 @@ internal sealed class Main : Plugin
 	public override string Description => "Extension for SimpleCustomRoles adding SpawnChance.";
 
 	/// <inheritdoc/>
-	public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
+	public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
 	/// <inheritdoc/>
 	public override void Enable()

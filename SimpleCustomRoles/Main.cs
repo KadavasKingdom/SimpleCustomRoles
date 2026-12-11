@@ -51,7 +51,7 @@ internal sealed class Main : Plugin<Config>
 	public override string Description => "Add simple YAML Support for creating custom roles.";
 
 	/// <inheritdoc/>
-	public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
+	public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
 	/// <inheritdoc/>
 	public override void Enable()
