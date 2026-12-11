@@ -18,16 +18,13 @@ internal static class IHealableEffect_IsHealable
 	{
 		Type interfaceType = typeof(IHealableEffect);
 
-		foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+		foreach (Type type in interfaceType.Assembly.GetTypes()
+						.Where(x => x.IsClass && !x.IsAbstract && interfaceType.IsAssignableFrom(x)))
 		{
-			foreach (Type type in assembly.GetTypes()
-				.Where(x => x.IsClass && !x.IsAbstract && interfaceType.IsAssignableFrom(x)))
+			MethodInfo method = type.GetMethod(nameof(IHealableEffect.IsHealable), BindingFlags.Instance | BindingFlags.Public);
+			if (method != null)
 			{
-				MethodInfo method = type.GetMethod(nameof(IHealableEffect.IsHealable), BindingFlags.Instance | BindingFlags.Public);
-				if (method != null)
-				{
-					yield return method;
-				}
+				yield return method;
 			}
 		}
 	}
