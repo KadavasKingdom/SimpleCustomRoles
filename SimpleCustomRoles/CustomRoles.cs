@@ -1,3 +1,4 @@
+using JankUI.DataTables;
 using LabApi.Features.Stores;
 using LabApi.Loader;
 using PlayerRoles;
@@ -57,6 +58,27 @@ public static class CustomRoles
 
 		store = CustomDataStore.GetOrAdd<CustomRoleStore>(player);
 		return store != null;
+	}
+
+	/// <summary>
+	/// Tries to get the custom role store.
+	/// </summary>
+	/// <param name="player">The player.</param>
+	/// <returns><see langword="true"/> if success; otherwise <see langword="false"/>.</returns>
+	public static bool HasCustomRole(this Player? player)
+	{
+		if (player == null)
+		{
+			return false;
+		}
+
+		CustomRoleStore? store = CustomDataStore.Get<CustomRoleStore>(player);
+		if (store == null)
+		{
+			return false;
+		}
+
+		return store.HasCustomRole();
 	}
 
 	/// <summary>
@@ -279,5 +301,19 @@ public static class CustomRoles
 	{
 		var players = CustomDataStoreManagerExtended.GetAll<CustomRoleStore>();
 		return [.. players.Where(store => store.Value is CustomRoleStore customRoleStore && customRoleStore != null && customRoleStore.HasCustomRole()).Select(x => x.Key)];
+	}
+
+	/// <summary>
+	/// Writes custom role into yml.
+	/// </summary>
+	/// <typeparam name="T">The custom role type.</typeparam>
+	/// <param name="role">The role.</param>
+	public static void WriteCustomRole<T>(T role)
+		where T : CustomRoleBase
+	{
+		string yaml = CustomRoleYamlParser.Serializer.Serialize(role);
+		string path = Path.Combine(Main.Instance.GetConfigDirectory().FullName, "Roles", $"{typeof(T).Name}.yaml");
+		Directory.CreateDirectory(Path.GetDirectoryName(path));
+		File.WriteAllText(path, yaml);
 	}
 }

@@ -38,11 +38,6 @@ internal sealed class SCRParentCommand : ParentCommand
 			response += "- list (list all loaded custom roles)\n";
 		}
 
-		if (sender.HasPermissions("scr.pause"))
-		{
-			//response += "- pause (pause spawning of custom roles)\n";
-		}
-
 		if (sender.HasPermissions("scr.reload"))
 		{
 			response += "- reload (reloading all custom roles)\n";
@@ -56,11 +51,6 @@ internal sealed class SCRParentCommand : ParentCommand
 		if (sender.HasPermissions("scr.show"))
 		{
 			response += "- show (show all current role)\n";
-		}
-
-		if (sender.HasPermissions("scr.set"))
-		{
-			//response += "- rig (force role to spawn this round)\n";
 		}
 
 		return false;

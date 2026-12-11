@@ -4,6 +4,7 @@ using LabApi.Features;
 using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 using SimpleCustomRoles.EventHandlers;
+using SimpleCustomRoles.Roles;
 
 namespace SimpleCustomRoles;
 
@@ -65,11 +66,7 @@ internal sealed class Main : Plugin<Config>
 
 		CustomRoles.RegisterCustomRoles();
 
-		SimpleCustomRoles.Roles.SimpleRole simpleRole = new();
-		var yaml = CustomRoleYamlParser.Serializer.Serialize(simpleRole);
-		var path = Path.Combine(this.GetConfigDirectory().FullName, "Roles", "SimpleRole.yaml");
-		Directory.CreateDirectory(Path.GetDirectoryName(path));
-		File.WriteAllText(path, yaml);
+		CustomRoles.WriteCustomRole<SimpleRole>(new());
 
 		// Harmony.DEBUG = Config.Debug;
 		harmony = new(Name);

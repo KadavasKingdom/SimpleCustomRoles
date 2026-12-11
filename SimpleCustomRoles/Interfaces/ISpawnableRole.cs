@@ -1,7 +1,7 @@
 namespace SimpleCustomRoles.Interfaces;
 
 /// <summary>
-/// An interface for making the roles spawnable on round start.
+/// An interface for making the roles spawnable.
 /// </summary>
 public interface ISpawnableRole
 {
