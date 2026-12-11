@@ -1,19 +1,26 @@
-﻿using CommandSystem;
+using CommandSystem;
 using LabApi.Features.Permissions;
-using SimpleCustomRoles.RoleInfo;
+using SimpleCustomRoles.Interfaces;
 
 namespace SimpleCustomRoles.Commands;
 
-[CommandHandler(typeof(SCRComandBase))]
-public class ListCommand : ICommand
+/// <summary>
+/// Represent a command listing all loaded custom roles.
+/// </summary>
+[CommandHandler(typeof(SCRParentCommand))]
+internal sealed class ListCommand : ICommand
 {
+	/// <inheritdoc/>
 	public string Command => "list";
 
+	/// <inheritdoc/>
 	public string[] Aliases => [];
 
+	/// <inheritdoc/>
 	public string Description => "List the Custom Role Names";
 
-	public bool Execute(ArraySegment<string> _, ICommandSender sender, out string response)
+	/// <inheritdoc/>
+	public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
 	{
 		if (!sender.HasPermissions("scr.list"))
 		{
@@ -21,13 +28,22 @@ public class ListCommand : ICommand
 			return false;
 		}
 
-		response = "Roles:";
-		foreach (var item in RolesLoader.RoleInfos)
+		response = $"Loaded from YAML: {CustomRoles.YamlStore.Count}";
+		foreach (var item in CustomRoles.YamlStore)
 		{
-			response += $"\n{item.Rolename} [{item.Display.RARoleName}]";
+			string nameOnRA = item is IDisplayRole displayRole ? displayRole.NameRA : string.Empty;
+
+			response += $"\n{item.RoleName} [{nameOnRA}]";
 		}
 
-		response += $"\nLoaded: {RolesLoader.RoleInfos.Count}";
+		response += $"\nLoaded from Assemblies: {CustomRoles.RolesStore.Count}";
+		foreach (var item in CustomRoles.RolesStore)
+		{
+			string nameOnRA = item is IDisplayRole displayRole ? displayRole.NameRA : string.Empty;
+
+			response += $"\n{item.RoleName} [{nameOnRA}]";
+		}
+
 		return true;
 	}
 }

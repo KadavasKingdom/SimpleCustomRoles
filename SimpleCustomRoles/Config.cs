@@ -1,101 +1,43 @@
 using PlayerRoles;
-using SimpleCustomRoles.RoleYaml;
+using SimpleCustomRoles.Datas;
 using System.ComponentModel;
 
 namespace SimpleCustomRoles;
 
-public class Config
+/// <summary>
+/// Represent a custom roles config.
+/// </summary>
+public sealed class Config
 {
+	/// <summary>
+	/// Gets or sets a value indicating whether debug is enabled.
+	/// </summary>
 	public bool Debug { get; set; }
 
-	public bool DebugEscape { get; set; } = true;
+	/// <summary>
+	/// Gets or sets a value indicating whether to use global folder for loading roles..
+	/// </summary>
+	public bool UseGlobal { get; set; }
 
-	public bool UseGlobalDir { get; set; }
-
-	public bool IsPaused { get; set; }
-
-	public ushort SpectatorBroadcastTime { get; set; } = 7;
-
-	public bool UsePlayerPercent { get; set; }
-
-	public float SpawnRateMultiplier { get; set; } = 1f;
-
+	/// <summary>
+	/// Gets or sets the command to give custom items to player.
+	/// </summary>
 	[Description("For CustomItemsAPI use \"/lci give {0} {1}\" for exiled use \"/ci give {0} {1}\"")]
 	public string CustomItemCommand { get; set; } = "/lci give {0} {1}";
 
-	public bool CustomItemUseName { get; set; } = true;
-
-	[Description("Showing spawn message in console")]
-	public bool ShowSpawnMessage { get; set; }
-
-	[Description("Amount of time from spawning a player can opt out of their Custom Role (seconds - integer)")]
-	public int OptOutValidTime { get; set; } = 15;
-
-	public Dictionary<EscapeConfig, RoleTypeId> EscapeConfigs { get; set; } = new()
+	/// <summary>
+	/// Gets or sets the normal role when escaping.
+	/// </summary>
+	public Dictionary<EscapeData, RoleTypeId> EscapeRoleChange { get; set; } = new()
 	{
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.ChaosConscript,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.NtfSpecialist
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.ChaosMarauder,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.NtfSpecialist
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.ChaosRepressor,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.NtfSpecialist
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.ChaosRifleman,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.NtfSpecialist
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.NtfCaptain,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.ChaosMarauder
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.NtfPrivate,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.ChaosConscript
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.NtfSergeant,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.ChaosConscript
-		},
-		{
-			new()
-			{
-				EscapeRole = RoleTypeId.NtfSpecialist,
-				ShouldBeCuffer = true,
-			},
-			RoleTypeId.ChaosConscript
-		},
+		[new(true, RoleTypeId.ChaosConscript)] = RoleTypeId.NtfSpecialist,
+		[new(true, RoleTypeId.ChaosMarauder)] = RoleTypeId.NtfSpecialist,
+		[new(true, RoleTypeId.ChaosRepressor)] = RoleTypeId.NtfSpecialist,
+		[new(true, RoleTypeId.ChaosRifleman)] = RoleTypeId.NtfSpecialist,
+		[new(true, RoleTypeId.NtfCaptain)] = RoleTypeId.ChaosMarauder,
+		[new(true, RoleTypeId.NtfPrivate)] = RoleTypeId.ChaosConscript,
+		[new(true, RoleTypeId.NtfSergeant)] = RoleTypeId.ChaosConscript,
+		[new(true, RoleTypeId.NtfSpecialist)] = RoleTypeId.ChaosConscript,
+		[new(true, RoleTypeId.FacilityGuard)] = RoleTypeId.ChaosConscript,
 	};
 }

@@ -1,0 +1,37 @@
+using PlayerRoles;
+using SimpleCustomRoles.Interfaces;
+
+namespace SimpleCustomRoles.Roles;
+
+/// <summary>
+/// Represent an example role.
+/// </summary>
+internal sealed class ExampleRole : CustomRoleBase, IDisplayRole
+{
+	/// <inheritdoc/>
+	public override string ParserClassName => typeof(ExampleRole).FullName;
+
+	/// <inheritdoc/>
+	public override string RoleName => "Example";
+
+	/// <inheritdoc/>
+	public override RoleTypeId RoleToSpawn => RoleTypeId.FacilityGuard;
+
+	/// <inheritdoc/>
+	public override RoleTypeId ReplaceRole => RoleTypeId.None;
+
+	/// <inheritdoc/>
+	public override Team ReplaceTeam => Team.ClassD;
+
+	/// <inheritdoc/>
+	public bool CanDisplay { get; set; }
+
+	/// <inheritdoc/>
+	public string NameDisplay => "Example";
+
+	/// <inheritdoc/>
+	public string NameRA => "RAExample";
+
+	/// <inheritdoc/>
+	public PlayerInfoArea? InfoArea => null;
+}

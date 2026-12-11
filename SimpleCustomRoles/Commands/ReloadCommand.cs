@@ -1,20 +1,24 @@
-﻿using CommandSystem;
+using CommandSystem;
 using LabApi.Features.Permissions;
-using SimpleCustomRoles.Handler;
 
 namespace SimpleCustomRoles.Commands;
 
-[CommandHandler(typeof(SCRComandBase))]
-public class ReloadCommand : ICommand
+/// <summary>
+/// Represent a command to reload yaml roles.
+/// </summary>
+[CommandHandler(typeof(SCRParentCommand))]
+internal sealed class ReloadCommand : ICommand
 {
+	/// <inheritdoc/>
 	public string Command => "reload";
 
+	/// <inheritdoc/>
 	public string[] Aliases => [];
 
-	public string Description => "Reload the Custom Role Names";
+	/// <inheritdoc/>
+	public string Description => "Reload the Custom Roles from stored YAML files.";
 
-	public bool SanitizeResponse => true;
-
+	/// <inheritdoc/>
 	public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
 	{
 		if (!sender.HasPermissions("scr.reload"))
@@ -23,7 +27,7 @@ public class ReloadCommand : ICommand
 			return false;
 		}
 
-		ServerHandler.ReloadRoles();
+		CustomRoles.LoadRoles();
 		response = "Roles Reloaded!";
 		return true;
 	}
